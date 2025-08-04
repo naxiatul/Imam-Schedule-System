@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@400&display=swap" rel="stylesheet">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <title>Masjid Al-Hasanah - Imam Home</title>
+        {% load static %}
+        {% load dict_extras %}
+        
+        <style>
+            body {
+                background-image: url('{% static "bgimam.png" %}');
+                height: 400px;
+                background-position: center; 
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-color: #F5FAF6; 
+                margin: 0;
+                font-family: Arial, sans-serif;
+                color: white;
+                padding-top: 13%; 
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            /* header part css*/
+            header {
+                display: flex;
+                align-items: center;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                background-color: white; 
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+                z-index: 1000;
+                transition: background-color 0.3s; 
+            }
+
+            .logoimg {
+                width: 10%;
+                height: 120px;
+                display: inline-block; 
+            }
+
+            nav {
+                display: flex;
+                margin-right: 20px;
+                justify-content: center; 
+                font-size: 18px;
+                margin-left: auto; 
+                color: #000;
+            }
+
+            nav ul {
+                list-style: none;
+                display: flex;
+            }
+
+            nav ul li a {
+                margin: 0 10px;
+                color: black; 
+                text-decoration: none;
+                padding: 10px 10px;
+                display: block;
+            }
+
+            nav ul li a:hover {
+                background-color: rgba(0, 0, 0, 0.1);
+                border-radius: 50px;
+                cursor: pointer;
+                height: max-content;
+            }
+
+            nav ul li a.underline {
+                position: relative;
+                color: #8B0000;
+                font-weight: bold;
+            }
+
+            nav ul li a.underline::after {
+                content: '';
+                display: block;
+                width: 60%;
+                height: 2px;
+                background-color: #8B0000; 
+                margin: 5px auto 0 auto; 
+                transition: width 0.3s ease;
+            }
+
+            /* button css*/
+            .button {
+                padding: 10px 20px;
+                background: linear-gradient(to right, #B5E3C2, #89C9A2, #63AF84, #489864, #367A4D, #255C39);
+                border: none; 
+                border-radius: 50px; 
+                color: white; 
+                cursor: pointer; 
+                font-size: 16px; 
+                transition: background 0.3s, transform 0.2s; 
+                text-decoration: none; 
+                display: inline-block; 
+                height: max-content;
+            }
+
+            .button:hover{
+                background: linear-gradient(to left, #B5E3C2, #89C9A2, #63AF84, #489864, #367A4D, #255C39); 
+                transform: scale(1.05);
+            }
+
+            /* main content css */
+            .main-content {
+                width: 100%;
+                text-align: center;
+            }
+
+            hr {
+                height: 1px;
+                background-color: rgb(0, 0, 0);
+                border: none;
+                width: 80%;
+                margin: 80px auto;
+            }
+
+            /* title*/
+            h3 {
+                font-size: 30px; 
+                text-align: center; 
+                color: #333;
+                font-family: Lucida Calligraphy;
+                margin-top: auto;
+                margin-bottom: auto;
+            }
+
+            h1 {
+                margin-top: auto;
+                font-family: 'Dancing Script', cursive;
+                color: #333;
+                font-size: 55px;
+            }
+
+            #red {
+                color:hsl(0, 90%, 60%);
+                text-decoration: underline;
+            }
+
+            /*user icon css*/
+            .user-icon-container {
+                position: relative; 
+                display: inline-block;
+                margin-right: 40px; 
+            }
+
+            .user-icon {
+                font-size: 40px; 
+                color: #489864;  
+                transition: color 0.3s; 
+                cursor: pointer;
+            }
+
+            /*dropdown logout, imam, badal css*/
+            .dropdown-logout, .dropdown-request {
+                display: none;
+                position: absolute;
+                background-color: white;
+                min-width: 100px;
+                box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+                border-radius: 4px;
+                margin-top: 10px;
+                z-index: 1000;
+            }
+
+            .dropdown-logout {
+                left: 50%; 
+                transform: translateX(-50%);
+            }
+
+            .dropdown-request {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .dropdown-icon {
+                font-size: 16px;
+                margin-left: 5px;
+                transition: transform 0.3s ease;
+                vertical-align: middle;
+            }
+
+            .dropdown-logout a, .dropdown-request li a {
+                color: black; 
+                padding: 12px 16px;
+                text-decoration: none; 
+                display: block; 
+                transition: background 0.3s; 
+                box-sizing: border-box;  
+                cursor: pointer;
+            }
+
+            .dropdown-logout a:hover, .dropdown-request a:hover {
+                background-color: #f1f1f1; 
+                border-radius: 0;
+            }
+
+            .request-link:hover .dropdown-icon {
+                transform: rotate(180deg);
+            }
+
+            /* popup css */
+            .modal {
+                display: none; 
+                position: fixed; 
+                left: 0;
+                top: 0;
+                width: 100%; 
+                height: 100%; 
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+
+            .modal-content {
+                margin-top: -15%;
+                position: relative;
+                background-color: #fff;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+                text-align: center;
+                z-index: 1000;
+                width: 30%;
+                height: auto;
+            }
+
+            .modal-content h2 {
+                margin-top: 0;
+                font-size: 24px;
+                color: #000;
+            }
+
+            .modal-content p {
+                font-size: 16px;
+                margin-bottom: 20px;
+                color: #000;
+            }
+
+            .modal-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+            }
+
+            .modal hr {
+                margin: 20px auto;
+            }
+
+            /* Table */
+            table {
+                font-family: Arial, Helvetica, sans-serif;
+                border-collapse: collapse;
+                width: 80%;
+                margin-top: 50px; 
+                margin-left: auto;
+                margin-right: auto;
+                background-color: #ffffff; 
+                border-radius: 10px; 
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+                overflow: hidden; 
+            }
+
+            td, th {
+                border: 1px solid #dddddd;
+                text-align: center;
+                padding: 12px; 
+                color: #333; 
+            }
+
+            th {
+                background-color: #489864; 
+                color: white; 
+            }
+
+            tr:nth-child(even) {
+                background-color: #8FBC8F; 
+            }
+
+            tr:hover {
+                background-color: #cdf4da; 
+            }
+
+            select {
+                width: 100%;
+                padding: 5px;
+            }
+
+            .day-date {
+                background-color: #489864;
+                color: white;
+            }
+
+            /* Khutbah display */
+            .khutbah-item {
+                width: fit-content;
+                display: flex;
+                align-items: center;
+                margin: 30px auto;
+            }
+
+            .date-circle {
+                width: 200px;
+                height: 200px;
+                border-radius: 50%;
+                background: #ffffff;
+                border: 10px solid #8FBC8F;
+                color: #333;
+                font-weight: bold;
+                text-align: center;
+                line-height: 1.5;
+                box-shadow: 0 4px 6px #0003;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 10px;
+                box-sizing: border-box;
+                overflow: hidden;
+                word-break: break-word;
+                font-size: 30px;
+            }
+
+            .tarikh {
+                font-size: 18px;
+                font-weight: bold;
+            }
+
+            .details {
+                height: 80px;
+                flex-grow: 1;
+                margin-left:20px;
+                padding: 30px;
+                background:#fff;
+                border-radius:15px;
+                box-shadow:0 4px 6px #0003;
+                display:flex;
+                justify-content: space-evenly;
+                color:#333;
+                gap: 40px;
+            }
+
+            .topic, .khatib, .script-file{
+                display:flex;
+                flex-direction:column;
+                font-weight: bold;
+            }
+
+            .topic span:first-child, .khatib span:first-child, .script-file span:first-child{          
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+
+            .topic span:last-child, .khatib span:last-child{          
+                font-size: 40px;
+            }
+
+            .script-file a {
+                font-weight: normal;
+                font-size: 16px;
+                color: #1a73e8;
+                text-decoration: none;
+                margin-top: 10px;
+                transition: color 0.2s ease;
+            }
+
+            .script-file a:hover {
+                color: #0c57c2;
+                text-decoration: underline;
+            }
+
+            /* footer css*/
+            .footer {
+                background: linear-gradient(145deg, #ffffff, #a8f6c3, #78d699);
+                color: #000000;
+                display: flex;
+                justify-content: space-evenly;
+                flex-wrap: wrap;
+                margin-top: 200px; 
+                width: 100%; 
+                box-sizing: border-box;
+            }
+
+            .footer-content {
+                text-align: center;
+            }
+
+            .footer img {
+                width: 30px; 
+            }
+
+            .footer img.footerlogoimg{
+                width: 150px;
+                height: 130px;
+                display: inline-block; 
+            }
+
+            .footer-content h4 {
+                text-decoration: underline;
+            }
+
+            .footer-content li {
+                margin-bottom: 5px;
+                list-style: none;
+                font-size: 15px;
+            }
+
+            .footer-content li a {
+                color: rgb(0, 0, 0);
+                display: block;
+                transition: all .40s ease;
+                text-decoration: none;
+            }
+
+            .footer-content li a:hover {
+                transform: translateY(-3px) translateX(-5px);
+            }
+
+            .footer-content p {
+                line-height: 15px;
+                margin: 0;
+                font-size: 15px;
+            }
+
+            .footer-content ul {
+                list-style: none;
+                padding: 0;
+            }
+
+            .footer-bottom {
+                text-align: center;
+                padding: 15px 0;
+                font-size: 12px;
+                width: 100%;
+            }
+
+            /* footer icon */
+            .photo {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                list-style-type: none;
+            }
+
+            .photo .icon{
+                width: 20px; 
+                height: 20px; 
+                margin-right: 5px;
+            }
+
+            .photo a img {
+                width: 25px;
+                height: 25px;
+                margin-right: 5px;
+            }
+
+            .footer-bottom hr {
+                width: 80%;
+                height: 1px;
+                margin: 10px;
+                background-color: darkgray;
+                border: none;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- header -->
+        <header>
+            <img class="logoimg" src="{% static 'logo_masjid.png' %}" alt="logo">
+
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home_imam' %}" class="underline">Home</a></li>
+                    <li><a href="{% url 'my_schedule' %}">My Schedule</a></li>
+                    <li>
+                        <a href="#" class="request-link">Request<i class='bx bx-chevron-down dropdown-icon'></i></a>
+                        <ul class="dropdown-request">
+                            <li><a href="{% url 'request_replacement' %}">Replacement Request</a></li>
+                            <li><a href="{% url 'request_swap' %}">Swap Request</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="{% url 'information_page' %}">Updates</a></li>
+                </ul>
+            </nav>
+
+            <div class="user-icon-container">
+                <i class="fa fa-user-circle user-icon" aria-hidden="true"></i>
+                <div class="dropdown-logout">
+                    <a href="{% url 'imam_profile' %}" id="profileButton">My Profile</a>
+                    <a href="/logout" id="logoutButton">Log Out</a>
+                </div>
+            </div>
+
+
+            <!-- popup logout -->
+            <div id="logoutModal" class="modal">
+                <div class="modal-overlay"></div>
+                <div class="modal-content">
+                    <h2>Attention</h2>
+                    <hr>
+                    <p>Are you sure you want to Logout?</p> 
+                    <button id="cancelLogout" class="button">Cancel</button>
+                    <button id="confirmLogout" class="button">OK</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Title -->
+        <div class="main-content">
+            <h1><b>Assalamualaikum, <span id="red">{{ request.user.get_full_name|default:request.user.username }}</span></b></h1>
+
+            <!-- Jadual Solat -->
+            <h3><b>Prayer Schedule ({{ month_name }} {{ year }})</b></h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        {% for slot in prayer_slots %}
+                            <th>{{ slot|title }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in imam_schedule_list %}
+                        <tr>
+                            <td>
+                                <b>{{ row.date|date:"d/m/Y" }}</b><br>
+                                <small>{{ row.date|date:"l" }}</small>  {# This line shows the day name like Monday, Tuesday etc. #}
+                            </td>
+                            {% for slot in prayer_slots %}
+                                {% with cell=row|get_item:slot %}
+                                    <td><b>
+                                        {% if cell %}
+                                            {{ cell.imam.imam_name }}
+                                            {% if cell.badal %}
+                                        </b>
+                                        <br><small>(Badal: {{ cell.badal.badal_name }})</small>
+                                        {% endif %}
+                                        {% else %}
+                                            <span class="missing">— Tiada imam —</span>
+                                        {% endif %}
+                                    </td>
+                                {% endwith %}
+                            {% endfor %}
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="{{ prayer_slots|length|add:1 }}" style="text-align:center; padding: 20px;">
+                                Tiada jadual tersedia untuk bulan ini.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <hr>
+
+            {% if khutbah %}
+            <!-- Khutbah Display -->
+            <h3><b>Khutbah Schedule ({{ khutbah.date|date:"d/m/Y" }})</b></h3>
+
+            <div class="khutbah-item">
+                <div class="date-circle">
+                    <span class="tarikh">Date:</span>
+                    <span>{{ khutbah.date|date:'d' }}/{{ khutbah.date|date:'m' }}</span>
+                    <span>{{ khutbah.date|date:'Y' }} </span>
+                </div>
+
+                <div class="details">
+                    <div class="topic">
+                        <span>Khutbah Topic:</span>
+                        <span>{{ khutbah.topic }}</span>
+                    </div>
+
+                    <div class="khatib">
+                        <span>Khatib:</span>
+                        <span>{{ khutbah.khatib.imam_name }}</span>
+                    </div>
+
+                    {% if khutbah.script_file %}
+                    <div class="script-file">
+                        <span>Khutbah Script File:</span>
+                        <a href="{{ khutbah.script_file.url }}" target="_blank">
+                            Download
+                        </a>
+                    </div>
+                    
+                    {% else %}
+                    <div class="script-file">
+                        <span>Khutbah Script File:</span>
+                        <span style="color: gray;">No file.</span>
+                    </div>
+                    {% endif %}
+                </div> 
+            </div>  
+            {% else %}
+                <p>Tiada jadual khutbah telah ditetapkan.</p>
+            {% endif %}
+        </div>
+
+        <!-- footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <img src="{% static 'logo_masjid.png' %}" alt="Masjid Logo" class="footerlogoimg">
+                <p>MASJID AL-HASANAH BANDAR BARU BANGI</p>
+                
+                <div class="photo">
+                    <a href="https://www.instagram.com/" class="socials">
+                        <img src="{% static 'insta.png' %}" alt="Instagram Icon">
+                    </a>
+                    <a href="https://www.facebook.com/" class="socials">
+                        <img src="{%  static 'facebook.png' %}" alt="Facebook Icon">
+                    </a>
+                    <a href="https://www.tiktok.com/" class="socials">
+                        <img src="{% static 'tiktok.png' %}" alt="Tiktok Icon">
+                    </a>
+                    <a href="https://x.com/" class="socials">
+                        <img src="{% static 'twitter.png' %}" alt="Twitter Icon">
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-content" id="scroll">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li class="photo">
+                        <img src="{% static 'phone.png' %}" alt="Phone Icon" class="icon"> 010-3200422
+                    </li>
+                    <li class="photo">
+                        <img src="{% static 'map.png' %}" alt="Map Icon" class="icon">Persiaran Kemajuan, Seksyen 9, <br> 
+                        43650 Bandar Baru Bangi, Selangor.
+                    </li>
+                    <li class="photo">
+                        <img src="{% static 'mail.png' %}" alt="Mail Icon" class="icon">masjidalhasanah@gmail.com
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-bottom">
+                <hr>
+                <p>Copyright © 2025 Masjid Al-Hasanah Bandar Baru Bangi</p>
+            </div>
+        </footer>
+        
+        <script>
+            const requestMenuItem = document.querySelector('.request-link');
+            const requestDropdown = document.querySelector('.dropdown-request');
+            const logoutDropdown = document.querySelector('.dropdown-logout');
+
+            // Show Request dropdown on hover
+            requestMenuItem.addEventListener('mouseenter', () => {
+                requestDropdown.style.display = 'block';
+            });
+
+            requestMenuItem.parentElement.addEventListener('mouseleave', () => {
+                requestDropdown.style.display = 'none';
+            });
+
+            // User icon logout dropdown (still on click)
+            document.querySelector('.user-icon').addEventListener('click', function (e) {
+                e.stopPropagation();
+                logoutDropdown.style.display = logoutDropdown.style.display === 'block' ? 'none' : 'block';
+            });
+
+            window.addEventListener('click', function (event) {
+                if (!event.target.closest('.user-icon-container')) {
+                    logoutDropdown.style.display = 'none';
+                }
+            });
+
+            // User icon profile dropdown (still on click)
+            document.querySelector('.user-icon').addEventListener('click', function (e) {
+                e.stopPropagation();
+                profileButton.style.display = profileButton.style.display === 'block' ? 'none' : 'block';
+            });
+
+            window.addEventListener('click', function (event) {
+                if (!event.target.closest('.user-icon-container')) {
+                    profileButton.style.display = 'none';
+                }
+            });
+
+            // Popup logout
+            document.getElementById('logoutButton').addEventListener('click', function (event) {
+                event.preventDefault();
+
+                const modal = document.getElementById("logoutModal");
+                modal.style.display = "flex";
+
+                document.getElementById('confirmLogout').onclick = function () {
+                    modal.style.display = "none";
+                    window.location.href = '{% url "index" %}';
+                }
+
+                document.getElementById('cancelLogout').onclick = function () {
+                    modal.style.display = "none";
+                }
+            });
+        </script>
+    </body>
+</html>
